@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beautiful, interactive glassmorphic calculator with history tracking and dark/light themes.">
+  <title>SleekCalc - Premium Simple Calculator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <div class="background-glows">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="calculator-container animate-fade-in">
+    <!-- Header with Theme Switcher and Title -->
+    <header class="calc-header">
+      <div class="brand">
+        <span class="logo">🧮</span>
+        <h1>SleekCalc</h1>
+      </div>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </header>
+
+    <!-- Calculator Display Screen -->
+    <div class="calc-screen">
+      <div id="calc-history-display" class="history-display"></div>
+      <div id="calc-current-display" class="current-display">0</div>
+    </div>
+
+    <!-- Calculator Buttons Grid -->
+    <div class="calc-buttons">
+      <!-- Row 1 -->
+      <button class="btn btn-action" data-action="clear">AC</button>
+      <button class="btn btn-action" data-action="backspace">⌫</button>
+      <button class="btn btn-action" data-action="percent">%</button>
+      <button class="btn btn-operator" data-action="operator" data-value="/">÷</button>
+      
+      <!-- Row 2 -->
+      <button class="btn btn-num" data-value="7">7</button>
+      <button class="btn btn-num" data-value="8">8</button>
+      <button class="btn btn-num" data-value="9">9</button>
+      <button class="btn btn-operator" data-action="operator" data-value="*">×</button>
+      
+      <!-- Row 3 -->
+      <button class="btn btn-num" data-value="4">4</button>
+      <button class="btn btn-num" data-value="5">5</button>
+      <button class="btn btn-num" data-value="6">6</button>
+      <button class="btn btn-operator" data-action="operator" data-value="-">−</button>
+      
+      <!-- Row 4 -->
+      <button class="btn btn-num" data-value="1">1</button>
+      <button class="btn btn-num" data-value="2">2</button>
+      <button class="btn btn-num" data-value="3">3</button>
+      <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+      
+      <!-- Row 5 -->
+      <button class="btn btn-action" data-action="negate">±</button>
+      <button class="btn btn-num" data-value="0">0</button>
+      <button class="btn btn-num" data-value=".">.</button>
+      <button class="btn btn-equals" data-action="equals">=</button>
+    </div>
+
+    <!-- History Panel Drawer -->
+    <div class="history-panel">
+      <div class="panel-header">
+        <h2>History Tape</h2>
+        <button id="clear-history-btn" class="clear-history-btn">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="empty-msg">No calculations yet</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
